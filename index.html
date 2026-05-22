@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Keorganisasian & Administrasi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(
+    135deg,
+    #f7f1ee,
+    #f5e8e4
+  );
+
+  overflow-x:hidden;
+  color:#2b2b2b;
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#7b4b56;
+  border-radius:20px;
+}
+
+/* BACKGROUND */
+
+.bg-grid{
+  position:fixed;
+  inset:0;
+
+  background-image:
+  linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  z-index:-3;
+}
+
+.blur1{
+  position:fixed;
+  width:450px;
+  height:450px;
+
+  background:#d8b7bf;
+
+  border-radius:50%;
+
+  top:-150px;
+  right:-100px;
+
+  filter:blur(80px);
+
+  opacity:.5;
+
+  z-index:-2;
+}
+
+.blur2{
+  position:fixed;
+  width:350px;
+  height:350px;
+
+  background:#e8d8d3;
+
+  border-radius:50%;
+
+  bottom:-100px;
+  left:-80px;
+
+  filter:blur(80px);
+
+  opacity:.6;
+
+  z-index:-2;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:88%;
+
+  padding:16px 30px;
+
+  background:
+  rgba(255,255,255,.6);
+
+  backdrop-filter:blur(12px);
+
+  border:1px solid rgba(255,255,255,.7);
+
+  border-radius:22px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  z-index:999;
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.05);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:45px;
+}
+
+.logo h3{
+  font-size:14px;
+  line-height:1.4;
+  color:#6a3b47;
+}
+
+nav ul{
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:#444;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#6a3b47;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:140px 7% 80px;
+
+  position:relative;
+}
+
+/* FLOATING WINDOWS */
+
+.window{
+  position:absolute;
+
+  background:#fff;
+
+  border:2px solid #222;
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  box-shadow:
+  10px 10px 0px rgba(0,0,0,.08);
+
+  animation:float 5s ease-in-out infinite;
+}
+
+.window-top{
+  background:#f2d6dc;
+
+  padding:10px 15px;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  border-bottom:2px solid #222;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+}
+
+.red{background:#ff6b6b;}
+.yellow{background:#ffd93d;}
+.green{background:#6bcb77;}
+
+.window-content{
+  padding:20px;
+}
+
+.window1{
+  width:220px;
+
+  top:120px;
+  left:70px;
+}
+
+.window2{
+  width:250px;
+
+  bottom:120px;
+  left:120px;
+
+  animation-delay:1s;
+}
+
+.window3{
+  width:240px;
+
+  top:160px;
+  right:90px;
+
+  animation-delay:2s;
+}
+
+.window4{
+  width:220px;
+
+  bottom:100px;
+  right:130px;
+
+  animation-delay:3s;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* MAIN COMPUTER */
+
+.computer-box{
+  width:100%;
+  max-width:950px;
+
+  position:relative;
+
+  z-index:5;
+}
+
+.computer-screen{
+
+  background:#fff;
+
+  border:3px solid #222;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  box-shadow:
+  18px 18px 0px rgba(0,0,0,.08);
+
+}
+
+.screen-top{
+  background:#f2d6dc;
+
+  padding:14px 20px;
+
+  border-bottom:3px solid #222;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.screen-left{
+  display:flex;
+  gap:8px;
+}
+
+.screen-title{
+  font-weight:600;
+  color:#6a3b47;
+}
+
+.screen-content{
+
+  padding:80px 60px;
+
+  text-align:center;
+
+  position:relative;
+
+  background:
+  linear-gradient(
+    180deg,
+    #fff,
+    #f9f3f1
+  );
+}
+
+.badge{
+  display:inline-block;
+
+  background:#f6dfe4;
+
+  padding:10px 20px;
+
+  border-radius:999px;
+
+  border:2px solid #222;
+
+  font-weight:600;
+
+  margin-bottom:28px;
+}
+
+.screen-content h1{
+  font-size:88px;
+  line-height:1;
+
+  margin-bottom:28px;
+
+  color:#512831;
+
+  letter-spacing:-3px;
+}
+
+.screen-content p{
+  max-width:700px;
+  margin:auto;
+
+  line-height:2;
+  color:#666;
+
+  margin-bottom:40px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:16px 34px;
+
+  border-radius:16px;
+
+  border:2px solid #222;
+
+  text-decoration:none;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.primary-btn{
+  background:#6a3b47;
+  color:white;
+}
+
+.primary-btn:hover{
+  transform:translateY(-6px) rotate(-1deg);
+}
+
+.secondary-btn{
+  background:white;
+  color:#6a3b47;
+}
+
+.secondary-btn:hover{
+  transform:translateY(-6px) rotate(1deg);
+}
+
+/* COMPUTER STAND */
+
+.stand{
+  width:180px;
+  height:30px;
+
+  background:#222;
+
+  margin:auto;
+
+  border-radius:0 0 20px 20px;
+}
+
+.base{
+  width:320px;
+  height:22px;
+
+  background:#444;
+
+  margin:20px auto 0;
+
+  border-radius:20px;
+}
+
+/* SECTION */
+
+section{
+  padding:120px 8%;
+}
+
+/* TITLE */
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title h2{
+  font-size:56px;
+  color:#512831;
+
+  margin-bottom:18px;
+}
+
+.section-title p{
+  max-width:700px;
+  margin:auto;
+
+  line-height:2;
+  color:#666;
+}
+
+/* CARDS */
+
+.card-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(280px,1fr));
+
+  gap:30px;
+}
+
+.card{
+  background:white;
+
+  border:2px solid #222;
+
+  border-radius:28px;
+
+  padding:35px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  transition:.35s;
+
+  box-shadow:
+  10px 10px 0 rgba(0,0,0,.05);
+}
+
+.card:hover{
+  transform:
+  translateY(-10px)
+  rotate(-1deg);
+}
+
+.card-number{
+  position:absolute;
+  top:18px;
+  right:20px;
+
+  font-size:50px;
+  font-weight:800;
+
+  color:#f3dfe3;
+}
+
+.card-icon{
+  font-size:45px;
+  margin-bottom:20px;
+}
+
+.card h3{
+  color:#6a3b47;
+  margin-bottom:14px;
+  font-size:24px;
+}
+
+.card p{
+  line-height:1.9;
+  color:#666;
+}
+
+/* CTA */
+
+.cta{
+  margin-top:40px;
+}
+
+.cta-box{
+
+  background:#6a3b47;
+
+  border:3px solid #222;
+
+  border-radius:35px;
+
+  padding:70px;
+
+  text-align:center;
+
+  color:white;
+
+  position:relative;
+
+  overflow:hidden;
+
+  box-shadow:
+  14px 14px 0 rgba(0,0,0,.08);
+}
+
+.cta-box::before{
+  content:'';
+
+  position:absolute;
+
+  width:250px;
+  height:250px;
+
+  background:rgba(255,255,255,.08);
+
+  border-radius:50%;
+
+  top:-100px;
+  right:-80px;
+}
+
+.cta-box h2{
+  font-size:56px;
+  margin-bottom:20px;
+}
+
+.cta-box p{
+  max-width:700px;
+  margin:auto;
+
+  line-height:2;
+
+  opacity:.9;
+
+  margin-bottom:35px;
+}
+
+/* FOOTER */
+
+footer{
+  padding:50px;
+  text-align:center;
+  color:#666;
+}
+
+/* ANIMATION */
+
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+  .window{
+    display:none;
+  }
+
+}
+
+@media(max-width:850px){
+
+  .screen-content{
+    padding:70px 30px;
+  }
+
+  .screen-content h1{
+    font-size:58px;
+  }
+
+  .section-title h2{
+    font-size:42px;
+  }
+
+  .cta-box h2{
+    font-size:40px;
+  }
+
+  nav ul{
+    display:none;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .screen-content h1{
+    font-size:42px;
+  }
+
+  .hero-buttons{
+    flex-direction:column;
+  }
+
+  .btn{
+    width:100%;
+  }
+
+  .cta-box{
+    padding:50px 25px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="blur1"></div>
+<div class="blur2"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+  <div class="logo">
+
+    <img src="asstes/LOGO SMKTAG - BESAR-1.png">
+
+    <h3>
+      SMK 17 AGUSTUS 1945<br>
+      SURABAYA
+    </h3>
+
+  </div>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sekretaris.html">Sekretaris</a></li>
+    <li><a href="bendahara.html">Bendahara</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- FLOATING WINDOW -->
+
+  <div class="window window1">
+
+    <div class="window-top">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="window-content">
+      📁 Proposal<br><br>
+      📄 LPJ<br><br>
+      📝 Administrasi
+    </div>
+
+  </div>
+
+  <div class="window window2">
+
+    <div class="window-top">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="window-content">
+      ✨Transparant<br><br>
+      ✨Terstruktur
+    </div>
+
+  </div>
+
+  <div class="window window3">
+
+    <div class="window-top">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="window-content">
+      📌 Sekretaris<br><br>
+      📌 Bendahara
+    </div>
+
+  </div>
+
+  <div class="window window4">
+
+    <div class="window-top">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="window-content">
+      🖥️ <br><br>
+      🖥️ Kebal revisi
+    </div>
+
+  </div>
+
+  <!-- COMPUTER -->
+
+  <div class="computer-box fade">
+
+    <div class="computer-screen">
+
+      <div class="screen-top">
+
+        <div class="screen-left">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div class="screen-title">
+          presentation.exe
+        </div>
+
+      </div>
+
+      <div class="screen-content">
+
+        <div class="badge">
+          ✨ Workshop OSIS & MPK
+        </div>
+
+        <h1>
+          Keorganisasian
+          &
+          Administrasi
+        </h1>
+
+        <p>
+          Website presentasi interaktif mengenai
+          administrasi organisasi, tugas sekretaris,
+          bendahara, proposal kegiatan,
+          serta laporan pertanggungjawaban.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#materi"
+          class="btn primary-btn">
+            Start Presentation
+          </a>
+
+          <a href="sekretaris.html"
+          class="btn secondary-btn">
+            Explore Materi
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="stand"></div>
+    <div class="base"></div>
+
+  </div>
+
+</section>
+
+<!-- MATERI -->
+
+<section id="materi">
+
+  <div class="section-title fade">
+
+    <h2>
+      Materi Pembelajaran
+    </h2>
+
+    <p>
+      Pelajari struktur organisasi,
+      administrasi kegiatan,
+      proposal,
+      laporan keuangan,
+      dan sistem dokumentasi organisasi.
+    </p>
+
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card fade">
+
+      <div class="card-number">01</div>
+
+      <div class="card-icon">🏢</div>
+
+      <h3>Keorganisasian</h3>
+
+      <p>
+        Organisasi adalah wadah kerja sama
+        untuk mencapai tujuan bersama
+        dengan struktur yang jelas.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="card-number">02</div>
+
+      <div class="card-icon">📝</div>
+
+      <h3>Sekretaris</h3>
+
+      <p>
+        Mengelola proposal, surat,
+        arsip dokumen,
+        notulen,
+        dan administrasi organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="card-number">03</div>
+
+      <div class="card-icon">💰</div>
+
+      <h3>Bendahara</h3>
+
+      <p>
+        Mengatur pemasukan,
+        pengeluaran,
+        laporan keuangan,
+        dan LPJ kegiatan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="cta-box fade">
+
+    <h2>
+      Explore More
+    </h2>
+
+    <p>
+      Masuk ke halaman sekretaris
+      dan bendahara untuk mempelajari
+      proposal kegiatan,
+      LPJ,
+      dan administrasi organisasi secara lengkap.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="sekretaris.html"
+      class="btn secondary-btn">
+        Sekretaris
+      </a>
+
+      <a href="bendahara.html"
+      class="btn secondary-btn">
+        Bendahara
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 — Keorganisasian & Administrasi
+</footer>
+
+<script>
+
+const fade =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+  entries.forEach((entry)=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+
+  });
+
+},{
+  threshold:.2
+});
+
+fade.forEach((el)=>{
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

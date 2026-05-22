@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sekretaris | Keorganisasian</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(
+    135deg,
+    #edf1f8,
+    #f8f7f5
+  );
+
+  color:#1f2430;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.grid{
+  position:fixed;
+  inset:0;
+
+  background-image:
+  linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  z-index:-5;
+}
+
+.blur1{
+  position:fixed;
+  width:420px;
+  height:420px;
+
+  background:#cfd7ea;
+
+  border-radius:50%;
+
+  top:-120px;
+  right:-100px;
+
+  filter:blur(80px);
+
+  opacity:.7;
+
+  z-index:-3;
+}
+
+.blur2{
+  position:fixed;
+  width:380px;
+  height:380px;
+
+  background:#d9dde9;
+
+  border-radius:50%;
+
+  bottom:-120px;
+  left:-90px;
+
+  filter:blur(80px);
+
+  opacity:.6;
+
+  z-index:-3;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:88%;
+
+  background:
+  rgba(255,255,255,.65);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  border:1px solid rgba(255,255,255,.8);
+
+  padding:16px 28px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  z-index:999;
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.05);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:45px;
+}
+
+.logo h3{
+  font-size:14px;
+  line-height:1.4;
+  color:#24334d;
+}
+
+nav ul{
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:#444;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#30446a;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:150px 8% 90px;
+
+  position:relative;
+}
+
+.window{
+  width:100%;
+  max-width:1150px;
+
+  background:white;
+
+  border:3px solid #1d2430;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  box-shadow:
+  18px 18px 0 rgba(0,0,0,.07);
+
+  position:relative;
+}
+
+.window-top{
+  background:#cfd7ea;
+
+  padding:14px 18px;
+
+  border-bottom:3px solid #1d2430;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.window-left{
+  display:flex;
+  gap:8px;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+}
+
+.red{background:#ff6b6b;}
+.yellow{background:#ffd93d;}
+.green{background:#6bcb77;}
+
+.window-title{
+  font-weight:600;
+  color:#24334d;
+}
+
+.hero-content{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+
+  padding:60px;
+}
+
+.hero-image{
+  position:relative;
+}
+
+.hero-image img{
+  width:100%;
+  border-radius:28px;
+
+  border:3px solid #1d2430;
+}
+
+.floating-note{
+  position:absolute;
+
+  background:white;
+
+  border:2px solid #1d2430;
+
+  border-radius:18px;
+
+  padding:16px 18px;
+
+  box-shadow:
+  8px 8px 0 rgba(0,0,0,.06);
+
+  animation:float 4s ease-in-out infinite;
+}
+
+.note1{
+  top:-20px;
+  left:-20px;
+}
+
+.note2{
+  bottom:-20px;
+  right:-10px;
+
+  animation-delay:1.5s;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+.badge{
+  display:inline-block;
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  background:#dfe5f3;
+
+  border:2px solid #1d2430;
+
+  font-weight:600;
+
+  margin-bottom:24px;
+}
+
+.hero-text h1{
+  font-size:72px;
+  line-height:1;
+
+  margin-bottom:24px;
+
+  color:#24334d;
+}
+
+.hero-text p{
+  line-height:2;
+  color:#666;
+
+  margin-bottom:32px;
+}
+
+.button-group{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:15px 30px;
+
+  border-radius:16px;
+
+  border:2px solid #1d2430;
+
+  text-decoration:none;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.primary-btn{
+  background:#30446a;
+  color:white;
+}
+
+.primary-btn:hover{
+  transform:translateY(-6px);
+}
+
+.secondary-btn{
+  background:white;
+  color:#30446a;
+}
+
+.secondary-btn:hover{
+  transform:translateY(-6px);
+}
+
+/* SECTION */
+
+section{
+  padding:120px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title h2{
+  font-size:54px;
+  color:#24334d;
+
+  margin-bottom:16px;
+}
+
+.section-title p{
+  max-width:760px;
+  margin:auto;
+
+  line-height:2;
+  color:#666;
+}
+
+/* CARDS */
+
+.card-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(260px,1fr));
+
+  gap:28px;
+}
+
+.card{
+  background:white;
+
+  border:2px solid #1d2430;
+
+  border-radius:28px;
+
+  padding:35px;
+
+  position:relative;
+
+  transition:.35s;
+
+  box-shadow:
+  10px 10px 0 rgba(0,0,0,.05);
+}
+
+.card:hover{
+  transform:
+  translateY(-10px)
+  rotate(-1deg);
+}
+
+.number{
+  position:absolute;
+  top:18px;
+  right:20px;
+
+  font-size:52px;
+  font-weight:800;
+
+  color:#e7ebf4;
+}
+
+.icon{
+  font-size:44px;
+  margin-bottom:20px;
+}
+
+.card h3{
+  color:#24334d;
+  margin-bottom:14px;
+}
+
+.card p{
+  line-height:1.9;
+  color:#666;
+}
+
+/* PROPOSAL */
+
+.proposal-box{
+  background:white;
+
+  border:3px solid #1d2430;
+
+  border-radius:34px;
+
+  padding:55px;
+
+  box-shadow:
+  15px 15px 0 rgba(0,0,0,.06);
+}
+
+.proposal-list{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(250px,1fr));
+
+  gap:24px;
+
+  margin-top:40px;
+}
+
+.list-item{
+  background:#f3f5fb;
+
+  border:2px solid #1d2430;
+
+  border-radius:22px;
+
+  padding:25px;
+
+  transition:.3s;
+}
+
+.list-item:hover{
+  transform:translateY(-8px);
+}
+
+.list-item h4{
+  margin-bottom:12px;
+  color:#24334d;
+}
+
+/* BUTTON FILE */
+
+.file-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:22px;
+
+  margin-top:45px;
+}
+
+.file-btn{
+  background:white;
+
+  border:2px solid #1d2430;
+
+  border-radius:24px;
+
+  padding:26px;
+
+  text-decoration:none;
+
+  color:#24334d;
+
+  transition:.35s;
+
+  box-shadow:
+  8px 8px 0 rgba(0,0,0,.05);
+}
+
+.file-btn:hover{
+  transform:
+  translateY(-8px)
+  rotate(-1deg);
+}
+
+.file-btn h3{
+  margin-top:16px;
+}
+
+/* FOOTER */
+
+footer{
+  padding:50px;
+  text-align:center;
+  color:#666;
+}
+
+/* FADE */
+
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px){
+
+  .hero-content{
+    grid-template-columns:1fr;
+  }
+
+  .hero-text h1{
+    font-size:52px;
+  }
+
+  .section-title h2{
+    font-size:42px;
+  }
+
+  nav ul{
+    display:none;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero-content{
+    padding:35px;
+  }
+
+  .button-group{
+    flex-direction:column;
+  }
+
+  .btn{
+    width:100%;
+  }
+
+  .proposal-box{
+    padding:35px 25px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="blur1"></div>
+<div class="blur2"></div>
+
+<!-- NAV -->
+
+<nav>
+
+  <div class="logo">
+
+    <img src="asstes/LOGO SMKTAG - BESAR-1.png">
+
+    <h3>
+      SMK 17 AGUSTUS 1945<br>
+      SURABAYA
+    </h3>
+
+  </div>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sekretaris.html">Sekretaris</a></li>
+    <li><a href="bendahara.html">Bendahara</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="window fade">
+
+    <div class="window-top">
+
+      <div class="window-left">
+
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+
+      </div>
+
+      <div class="window-title">
+        sekretaris.exe
+      </div>
+
+    </div>
+
+    <div class="hero-content">
+
+      <div class="hero-image">
+
+        <img src="asstes/secretary moodboard.jpg">
+
+        <div class="floating-note note1">
+          📝 Proposal
+        </div>
+
+        <div class="floating-note note2">
+          📁 Arsip
+        </div>
+
+      </div>
+
+      <div class="hero-text">
+
+        <div class="badge">
+          ✨ Divisi Sekretaris
+        </div>
+
+        <h1>
+          Sekretaris
+          Organisasi
+        </h1>
+
+        <p>
+          Sekretaris adalah seseorang yang bertugas
+          mengelola seluruh aktivitas administratif
+          dan dokumentasi organisasi atau kepanitiaan.
+          Dalam organisasi, sekretaris berperan sebagai
+          pusat informasi yang menjamin ketersediaan,
+          keakuratan, dan ketepatan waktu distribusi
+          seluruh dokumen serta komunikasi resmi organisasi.
+        </p>
+
+        <div class="button-group">
+
+          <a href="asstes/Proposal_Hari_Pahlawan_2025[2].docx"
+          class="btn primary-btn">
+            Lihat Proposal
+          </a>
+
+          <a href="asstes/Notulensi Rapat Panitia Peringatan Hari Pahlawan (30 Oktober 2025).docx"
+          class="btn secondary-btn">
+            Dokumen
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PERAN -->
+
+<section>
+
+  <div class="section-title fade">
+
+    <h2>
+      Peran Sekretaris
+    </h2>
+
+    <p>
+      Sekretaris memiliki tanggung jawab penting
+      dalam menjaga administrasi organisasi
+      agar tetap tertata, terstruktur,
+      dan berjalan dengan baik.
+    </p>
+
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card fade">
+
+      <div class="number">01</div>
+
+      <div class="icon">📨</div>
+
+      <h3>Pengelola Surat Menyurat</h3>
+
+      <p>
+        Mengurus seluruh korespondensi
+        masuk dan keluar organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">02</div>
+
+      <div class="icon">🗂️</div>
+
+      <h3>Penjaga Arsip</h3>
+
+      <p>
+        Menyimpan dan mengelola
+        seluruh dokumen organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">03</div>
+
+      <div class="icon">📝</div>
+
+      <h3>Notulis Rapat</h3>
+
+      <p>
+        Mencatat serta mendistribusikan
+        hasil rapat organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">04</div>
+
+      <div class="icon">📅</div>
+
+      <h3>Koordinator Jadwal</h3>
+
+      <p>
+        Memantau agenda dan linimasa
+        kegiatan organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">05</div>
+
+      <div class="icon">📘</div>
+
+      <h3>Penyusun Dokumen Resmi</h3>
+
+      <p>
+        Membuat proposal, surat resmi,
+        dan laporan kegiatan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROPOSAL -->
+
+<section id="proposal">
+
+  <div class="section-title fade">
+
+    <h2>
+      Penyusunan Proposal
+    </h2>
+
+    <p>
+      Proposal kegiatan digunakan sebagai
+      dokumen resmi pengajuan kegiatan
+      kepada pihak sekolah, sponsor,
+      maupun pihak terkait lainnya.
+    </p>
+
+  </div>
+
+  <div class="proposal-box fade">
+
+    <h2 style="color:#24334d;">
+      Isi Proposal Kegiatan
+    </h2>
+
+    <div class="proposal-list">
+
+      <div class="list-item">
+        <h4>📄 Cover</h4>
+        <p>
+          Berisi judul kegiatan,
+          logo sekolah,
+          nama organisasi,
+          dan tahun pelaksanaan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>✍️ Kata Pengantar</h4>
+        <p>
+          Berisi ucapan syukur,
+          tujuan proposal,
+          dan harapan terhadap kegiatan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>📚 Pendahuluan</h4>
+        <p>
+          Memuat latar belakang,
+          dasar pelaksanaan,
+          tujuan,
+          tema,
+          sasaran,
+          dan partisipan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>📍 Waktu & Tempat</h4>
+        <p>
+          Menjelaskan lokasi
+          dan waktu pelaksanaan kegiatan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>👥 Susunan Panitia</h4>
+        <p>
+          Daftar anggota panitia
+          beserta jabatan masing-masing.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>🗓️ Susunan Kegiatan</h4>
+        <p>
+          Menjelaskan rangkaian acara
+          dari awal hingga akhir kegiatan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>💰 Anggaran Dana</h4>
+        <p>
+          Berisi rincian pemasukan
+          dan pengeluaran dana kegiatan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>📖 Penjabaran Kegiatan</h4>
+        <p>
+          Menjelaskan detail pelaksanaan
+          kegiatan secara lengkap.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>📌 Penutup & Lampiran</h4>
+        <p>
+          Berisi penutup proposal
+          serta dokumen pendukung kegiatan.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DOKUMEN -->
+
+<section id="dokumen">
+
+  <div class="section-title fade">
+
+    <h2>
+      Dokumen Administrasi
+    </h2>
+
+    <p>
+      Klik dokumen berikut untuk membuka
+      file administrasi organisasi.
+    </p>
+
+  </div>
+
+  <div class="file-grid">
+
+    <a href="asstes/Proposal_Hari_Pahlawan_2025[2].docx"
+    target="_blank"
+    class="file-btn fade">
+
+      📘
+
+      <h3>Proposal</h3>
+
+    </a>
+
+    <a href="asstes/Notulensi Rapat Panitia Peringatan Hari Pahlawan (30 Oktober 2025).docx"
+    target="_blank"
+    class="file-btn fade">
+
+      📝
+
+      <h3>Notulensi</h3>
+
+    </a>
+
+    <a href="asstes/Daftar Hadir Panitia Hari Pahlawan 2025.docx"
+    target="_blank"
+    class="file-btn fade">
+
+      👥
+
+      <h3>Daftar Hadir</h3>
+
+    </a>
+
+    <a href="asstes/SUPahlawan.docx"
+    target="_blank"
+    class="file-btn fade">
+
+      📨
+
+      <h3>Surat Undangan</h3>
+
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 — Workshop Keorganisasian dan Administrasi
+</footer>
+
+<script>
+
+const fade =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+  entries.forEach((entry)=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+
+  });
+
+},{
+  threshold:.2
+});
+
+fade.forEach((el)=>{
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

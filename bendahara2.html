@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bendahara | Keorganisasian</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(
+    135deg,
+    #f6f0ef,
+    #fbf8f7
+  );
+
+  overflow-x:hidden;
+  color:#2a2222;
+}
+
+/* BACKGROUND */
+
+.grid{
+  position:fixed;
+  inset:0;
+
+  background-image:
+  linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  z-index:-5;
+}
+
+.blur1{
+  position:fixed;
+  width:420px;
+  height:420px;
+
+  background:#d8bcc1;
+
+  border-radius:50%;
+
+  top:-120px;
+  right:-100px;
+
+  filter:blur(80px);
+
+  opacity:.7;
+
+  z-index:-3;
+}
+
+.blur2{
+  position:fixed;
+  width:350px;
+  height:350px;
+
+  background:#ead8d4;
+
+  border-radius:50%;
+
+  bottom:-100px;
+  left:-80px;
+
+  filter:blur(80px);
+
+  opacity:.6;
+
+  z-index:-3;
+}
+
+/* NAV */
+
+nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:88%;
+
+  background:
+  rgba(255,255,255,.65);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  border:1px solid rgba(255,255,255,.8);
+
+  padding:16px 28px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  z-index:999;
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.05);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:45px;
+}
+
+.logo h3{
+  font-size:14px;
+  line-height:1.4;
+  color:#5b2f39;
+}
+
+nav ul{
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:#444;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#6b3b46;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:150px 8% 90px;
+}
+
+.window{
+  width:100%;
+  max-width:1180px;
+
+  background:white;
+
+  border:3px solid #2a2222;
+
+  border-radius:32px;
+
+  overflow:hidden;
+
+  box-shadow:
+  18px 18px 0 rgba(0,0,0,.06);
+}
+
+.window-top{
+  background:#d8bcc1;
+
+  padding:14px 18px;
+
+  border-bottom:3px solid #2a2222;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.window-left{
+  display:flex;
+  gap:8px;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+}
+
+.red{background:#ff6b6b;}
+.yellow{background:#ffd93d;}
+.green{background:#6bcb77;}
+
+.window-title{
+  font-weight:600;
+  color:#5b2f39;
+}
+
+.hero-content{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+
+  padding:60px;
+}
+
+.hero-image{
+  position:relative;
+}
+
+.hero-image img{
+  width:100%;
+
+  border-radius:28px;
+
+  border:3px solid #2a2222;
+}
+
+.float-card{
+  position:absolute;
+
+  background:white;
+
+  border:2px solid #2a2222;
+
+  border-radius:18px;
+
+  padding:16px 18px;
+
+  box-shadow:
+  8px 8px 0 rgba(0,0,0,.05);
+
+  animation:float 4s ease-in-out infinite;
+}
+
+.card1{
+  top:-20px;
+  left:-20px;
+}
+
+.card2{
+  bottom:-15px;
+  right:-10px;
+
+  animation-delay:1.5s;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+.badge{
+  display:inline-block;
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  background:#f0dde1;
+
+  border:2px solid #2a2222;
+
+  font-weight:600;
+
+  margin-bottom:24px;
+}
+
+.hero-text h1{
+  font-size:72px;
+  line-height:1;
+
+  margin-bottom:24px;
+
+  color:#5b2f39;
+}
+
+.hero-text p{
+  line-height:2;
+  color:#666;
+
+  margin-bottom:34px;
+}
+
+.button-group{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:15px 30px;
+
+  border-radius:16px;
+
+  border:2px solid #2a2222;
+
+  text-decoration:none;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.primary-btn{
+  background:#6b3b46;
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:#6b3b46;
+}
+
+.btn:hover{
+  transform:translateY(-6px);
+}
+
+/* SECTION */
+
+section{
+  padding:120px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title h2{
+  font-size:54px;
+  color:#5b2f39;
+
+  margin-bottom:16px;
+}
+
+.section-title p{
+  max-width:760px;
+  margin:auto;
+
+  line-height:2;
+  color:#666;
+}
+
+/* CARD */
+
+.card-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(260px,1fr));
+
+  gap:28px;
+}
+
+.card{
+  background:white;
+
+  border:2px solid #2a2222;
+
+  border-radius:28px;
+
+  padding:35px;
+
+  position:relative;
+
+  transition:.35s;
+
+  box-shadow:
+  10px 10px 0 rgba(0,0,0,.05);
+}
+
+.card:hover{
+  transform:
+  translateY(-10px)
+  rotate(-1deg);
+}
+
+.number{
+  position:absolute;
+  top:18px;
+  right:20px;
+
+  font-size:52px;
+  font-weight:800;
+
+  color:#f0dde1;
+}
+
+.icon{
+  font-size:44px;
+  margin-bottom:20px;
+}
+
+.card h3{
+  color:#5b2f39;
+  margin-bottom:14px;
+}
+
+.card p{
+  line-height:1.9;
+  color:#666;
+}
+
+/* BOX */
+
+.big-box{
+  background:white;
+
+  border:3px solid #2a2222;
+
+  border-radius:34px;
+
+  padding:55px;
+
+  box-shadow:
+  15px 15px 0 rgba(0,0,0,.06);
+}
+
+.list-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(260px,1fr));
+
+  gap:24px;
+
+  margin-top:40px;
+}
+
+.list-item{
+  background:#faf4f5;
+
+  border:2px solid #2a2222;
+
+  border-radius:22px;
+
+  padding:24px;
+
+  transition:.3s;
+}
+
+.list-item:hover{
+  transform:translateY(-8px);
+}
+
+.list-item h4{
+  margin-bottom:12px;
+  color:#5b2f39;
+}
+
+/* FILE BUTTON */
+
+.file-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:24px;
+
+  margin-top:45px;
+}
+
+.file-btn{
+  background:white;
+
+  border:2px solid #2a2222;
+
+  border-radius:24px;
+
+  padding:28px;
+
+  text-decoration:none;
+
+  color:#5b2f39;
+
+  transition:.35s;
+
+  box-shadow:
+  8px 8px 0 rgba(0,0,0,.05);
+}
+
+.file-btn:hover{
+  transform:
+  translateY(-8px)
+  rotate(-1deg);
+}
+
+.file-btn h3{
+  margin-top:16px;
+}
+
+/* FOOTER */
+
+footer{
+  padding:50px;
+  text-align:center;
+  color:#666;
+}
+
+/* FADE */
+
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ================= MODAL rkat (FIX ONLY) ================= */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(6px);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  border:3px solid #2a2222;
+  max-width:90%;
+}
+
+.modal-content img{
+  width:100%;
+  border-radius:12px;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:30px;
+  cursor:pointer;
+  color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="blur1"></div>
+<div class="blur2"></div>
+
+<!-- NAV -->
+<nav>
+
+  <div class="logo">
+
+    <img src="asstes/LOGO SMKTAG - BESAR-1.png">
+
+    <h3>
+      SMK 17 AGUSTUS 1945<br>
+      SURABAYA
+    </h3>
+
+  </div>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sekretaris.html">Sekretaris</a></li>
+    <li><a href="bendahara.html">Bendahara</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="window fade">
+
+    <div class="window-top">
+
+      <div class="window-left">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+
+      <div class="window-title">
+        bendahara.exe
+      </div>
+
+    </div>
+
+    <div class="hero-content">
+
+      <div class="hero-image">
+
+        <img src="asstes/download (20).jpg">
+
+        <div class="float-card card1">
+          💰 LPJ Dana
+        </div>
+
+        <div class="float-card card2">
+          🧾 Bukti Transaksi
+        </div>
+
+      </div>
+
+      <div class="hero-text">
+
+        <div class="badge">
+          ✨ Divisi Bendahara
+        </div>
+
+        <h1>
+          Bendahara
+          Organisasi
+        </h1>
+
+        <p>
+          Bendahara adalah seseorang yang bertanggung
+          jawab atas pengelolaan keuangan organisasi
+          secara menyeluruh, meliputi penerimaan,
+          penyimpanan, pengeluaran, dan pelaporan dana.
+          Dalam organisasi modern, bendahara berperan
+          sebagai perencana dan pengendali keuangan
+          agar seluruh kegiatan berjalan sesuai anggaran.
+        </p>
+
+        <div class="button-group">
+
+          <a href="#keuangan"
+          class="btn primary-btn">
+            Sistem Keuangan
+          </a>
+
+          <a href="#dokumen"
+          class="btn secondary-btn">
+            Dokumen LPJ
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PERAN -->
+<section>
+
+  <div class="section-title fade">
+
+    <h2>
+      Peran Bendahara
+    </h2>
+
+    <p>
+      Bendahara bertanggung jawab dalam
+      mengatur seluruh sistem keuangan organisasi
+      agar transparan, terstruktur,
+      dan dapat dipertanggungjawabkan.
+    </p>
+
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card fade">
+
+      <div class="number">01</div>
+
+      <div class="icon">📊</div>
+
+      <h3>Penyusunan Anggaran</h3>
+
+      <p>
+        Merancang kebutuhan dana
+        organisasi dalam satu tahun.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">02</div>
+
+      <div class="icon">💸</div>
+
+      <h3>Pengelola Arus Kas</h3>
+
+      <p>
+        Mencatat seluruh pemasukan
+        dan pengeluaran organisasi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">03</div>
+
+      <div class="icon">🧾</div>
+
+      <h3>Penjaga Bukti Transaksi</h3>
+
+      <p>
+        Mengarsipkan kuitansi,
+        nota, dan bukti pembayaran.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">04</div>
+
+      <div class="icon">📈</div>
+
+      <h3>Pengawas Realisasi</h3>
+
+      <p>
+        Memastikan pengeluaran sesuai
+        dengan pos anggaran.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="number">05</div>
+
+      <div class="icon">📘</div>
+
+      <h3>Laporan Keuangan</h3>
+
+      <p>
+        Membuat laporan
+        pertanggungjawaban dana kegiatan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SISTEM KEUANGAN -->
+<section id="keuangan">
+
+  <div class="section-title fade">
+
+    <h2>
+      Sistem Pengelolaan
+      Keuangan
+    </h2>
+
+    <p>
+      Pengelolaan keuangan yang baik
+      membantu organisasi menjadi
+      lebih transparan dan profesional.
+    </p>
+
+  </div>
+
+  <div class="big-box fade">
+
+    <div class="list-grid">
+
+      <div class="list-item">
+        <h4>📋 rkat</h4>
+        <p>
+          Penyusunan Rencana Anggaran
+          Biaya tahunan berdasarkan
+          kebutuhan dan target pendanaan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>💰 Prosedur Dana</h4>
+        <p>
+          Menentukan mekanisme pencairan
+          dana dan persyaratan dokumen.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>📊 Pengawasan Anggaran</h4>
+        <p>
+          Memastikan pengeluaran sesuai
+          dengan rencana anggaran.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>🧾 Bukti Transaksi</h4>
+        <p>
+          Mengarsipkan kuitansi
+          dan nota pembayaran kegiatan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>⚡ Real-Time</h4>
+        <p>
+          Seluruh transaksi dicatat
+          secara langsung tanpa penundaan.
+        </p>
+      </div>
+
+      <div class="list-item">
+        <h4>🏦 Rekonsiliasi</h4>
+        <p>
+          Mengecek kesesuaian saldo kas
+          dengan rekening secara berkala.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- KENDALA -->
+<section>
+
+  <div class="section-title fade">
+
+    <h2>
+      Kendala Umum
+    </h2>
+
+    <p>
+      Kesalahan administrasi dan keuangan
+      dapat menghambat jalannya organisasi
+      apabila tidak ditangani dengan baik.
+    </p>
+
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card fade">
+
+      <div class="icon">⚠️</div>
+
+      <h3>Kesalahan Administrasi</h3>
+
+      <p>
+        Penomoran surat tidak konsisten,
+        dokumen resmi salah penulisan,
+        serta notulensi terlambat dibagikan.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="icon">🧾</div>
+
+      <h3>Bukti Tidak Lengkap</h3>
+
+      <p>
+        Nota tanpa tanggal,
+        tanda tangan,
+        atau stempel resmi.
+      </p>
+
+    </div>
+
+    <div class="card fade">
+
+      <div class="icon">💸</div>
+
+      <h3>Dana Tercampur</h3>
+
+      <p>
+        Dana pribadi bercampur
+        dengan kas organisasi
+        sehingga mengurangi transparansi.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DOKUMEN -->
+<section id="dokumen">
+
+  <div class="section-title fade">
+
+    <h2>
+      Dokumen Keuangan
+    </h2>
+
+    <p>
+      Klik dokumen berikut untuk membuka
+      file administrasi keuangan organisasi.
+    </p>
+
+  </div>
+
+  <div class="file-grid">
+
+    <a href="dokumen/lpj.pdf"
+    target="_blank"
+    class="file-btn fade">
+
+      📘
+
+      <h3>LPJ Kegiatan</h3>
+
+    </a>
+
+    <!-- 🔥 FIX rkat -->
+    <div class="file-btn fade" id="rkatBtn">
+      📊
+      <h3>RKAT</h3>
+    </div>
+
+    <a href="dokumen/bukti-transaksi.pdf"
+    target="_blank"
+    class="file-btn fade">
+
+      🧾
+
+      <h3>Bukti Transaksi</h3>
+
+    </a>
+
+    <a href="dokumen/laporan-keuangan.pdf"
+    target="_blank"
+    class="file-btn fade">
+
+      💰
+
+      <h3>Laporan Keuangan</h3>
+
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 — Workshop Keorganisasian & Administrasi
+</footer>
+
+<!-- 🔥 MODAL rkat (ADDED ONLY) -->
+<div class="modal" id="rkatModal">
+  <div class="close" id="closeModal">✖</div>
+  <div class="modal-content">
+    <img src="dokumen/rkat.jpg">
+  </div>
+</div>
+
+<script>
+
+/* FADE (TETAP) */
+const fade =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+  entries.forEach((entry)=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+
+  });
+
+},{
+  threshold:.2
+});
+
+fade.forEach((el)=>{
+  observer.observe(el);
+});
+
+/* 🔥 rkat POPUP (ONLY ADDITION) */
+const rkatBtn = document.getElementById("rkatBtn");
+const rkatModal = document.getElementById("rkatModal");
+const closeModal = document.getElementById("closeModal");
+
+rkatBtn.addEventListener("click", ()=>{
+  rkatModal.style.display = "flex";
+});
+
+closeModal.addEventListener("click", ()=>{
+  rkatModal.style.display = "none";
+});
+
+window.addEventListener("click", (e)=>{
+  if(e.target === rkatModal){
+    rkatModal.style.display = "none";
+  }
+});
+
+</script>
+
+</body>
+</html>
